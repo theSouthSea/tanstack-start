@@ -31,6 +31,7 @@ import { Route as DemoStartApiRequestRouteImport } from './routes/demo.start.api
 import { Route as DemoSentryTestingRouteImport } from './routes/demo.sentry.testing'
 import { Route as DemoFormSimpleRouteImport } from './routes/demo.form.simple'
 import { Route as DemoFormAddressRouteImport } from './routes/demo.form.address'
+import { Route as AuthSignUpVerifyEmailAddressRouteImport } from './routes/auth.sign-up.verify-email-address'
 import { ServerRoute as McpServerRouteImport } from './routes/mcp'
 import { ServerRoute as DemoDbChatApiServerRouteImport } from './routes/demo.db-chat-api'
 import { ServerRoute as ApiSseServerRouteImport } from './routes/api.sse'
@@ -145,6 +146,12 @@ const DemoFormAddressRoute = DemoFormAddressRouteImport.update({
   path: '/demo/form/address',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthSignUpVerifyEmailAddressRoute =
+  AuthSignUpVerifyEmailAddressRouteImport.update({
+    id: '/verify-email-address',
+    path: '/verify-email-address',
+    getParentRoute: () => AuthSignUpRoute,
+  } as any)
 const McpServerRoute = McpServerRouteImport.update({
   id: '/mcp',
   path: '/mcp',
@@ -204,7 +211,7 @@ const ApiRpcSplatServerRoute = ApiRpcSplatServerRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth/sign-in': typeof AuthSignInRoute
-  '/auth/sign-up': typeof AuthSignUpRoute
+  '/auth/sign-up': typeof AuthSignUpRouteWithChildren
   '/demo/auth': typeof DemoAuthRoute
   '/demo/clerk': typeof DemoClerkRoute
   '/demo/db-chat': typeof DemoDbChatRoute
@@ -215,6 +222,7 @@ export interface FileRoutesByFullPath {
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/demo/trpc-todo': typeof DemoTrpcTodoRoute
   '/example/chat': typeof ExampleChatRoute
+  '/auth/sign-up/verify-email-address': typeof AuthSignUpVerifyEmailAddressRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
   '/demo/sentry/testing': typeof DemoSentryTestingRoute
@@ -226,7 +234,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth/sign-in': typeof AuthSignInRoute
-  '/auth/sign-up': typeof AuthSignUpRoute
+  '/auth/sign-up': typeof AuthSignUpRouteWithChildren
   '/demo/auth': typeof DemoAuthRoute
   '/demo/clerk': typeof DemoClerkRoute
   '/demo/db-chat': typeof DemoDbChatRoute
@@ -237,6 +245,7 @@ export interface FileRoutesByTo {
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/demo/trpc-todo': typeof DemoTrpcTodoRoute
   '/example/chat': typeof ExampleChatRoute
+  '/auth/sign-up/verify-email-address': typeof AuthSignUpVerifyEmailAddressRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
   '/demo/sentry/testing': typeof DemoSentryTestingRoute
@@ -249,7 +258,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/auth/sign-in': typeof AuthSignInRoute
-  '/auth/sign-up': typeof AuthSignUpRoute
+  '/auth/sign-up': typeof AuthSignUpRouteWithChildren
   '/demo/auth': typeof DemoAuthRoute
   '/demo/clerk': typeof DemoClerkRoute
   '/demo/db-chat': typeof DemoDbChatRoute
@@ -260,6 +269,7 @@ export interface FileRoutesById {
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/demo/trpc-todo': typeof DemoTrpcTodoRoute
   '/example/chat': typeof ExampleChatRoute
+  '/auth/sign-up/verify-email-address': typeof AuthSignUpVerifyEmailAddressRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
   '/demo/sentry/testing': typeof DemoSentryTestingRoute
@@ -284,6 +294,7 @@ export interface FileRouteTypes {
     | '/demo/tanstack-query'
     | '/demo/trpc-todo'
     | '/example/chat'
+    | '/auth/sign-up/verify-email-address'
     | '/demo/form/address'
     | '/demo/form/simple'
     | '/demo/sentry/testing'
@@ -306,6 +317,7 @@ export interface FileRouteTypes {
     | '/demo/tanstack-query'
     | '/demo/trpc-todo'
     | '/example/chat'
+    | '/auth/sign-up/verify-email-address'
     | '/demo/form/address'
     | '/demo/form/simple'
     | '/demo/sentry/testing'
@@ -328,6 +340,7 @@ export interface FileRouteTypes {
     | '/demo/tanstack-query'
     | '/demo/trpc-todo'
     | '/example/chat'
+    | '/auth/sign-up/verify-email-address'
     | '/demo/form/address'
     | '/demo/form/simple'
     | '/demo/sentry/testing'
@@ -340,7 +353,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthSignInRoute: typeof AuthSignInRoute
-  AuthSignUpRoute: typeof AuthSignUpRoute
+  AuthSignUpRoute: typeof AuthSignUpRouteWithChildren
   DemoAuthRoute: typeof DemoAuthRoute
   DemoClerkRoute: typeof DemoClerkRoute
   DemoDbChatRoute: typeof DemoDbChatRoute
@@ -597,6 +610,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoFormAddressRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth/sign-up/verify-email-address': {
+      id: '/auth/sign-up/verify-email-address'
+      path: '/verify-email-address'
+      fullPath: '/auth/sign-up/verify-email-address'
+      preLoaderRoute: typeof AuthSignUpVerifyEmailAddressRouteImport
+      parentRoute: typeof AuthSignUpRoute
+    }
   }
 }
 declare module '@tanstack/react-start/server' {
@@ -681,10 +701,22 @@ declare module '@tanstack/react-start/server' {
   }
 }
 
+interface AuthSignUpRouteChildren {
+  AuthSignUpVerifyEmailAddressRoute: typeof AuthSignUpVerifyEmailAddressRoute
+}
+
+const AuthSignUpRouteChildren: AuthSignUpRouteChildren = {
+  AuthSignUpVerifyEmailAddressRoute: AuthSignUpVerifyEmailAddressRoute,
+}
+
+const AuthSignUpRouteWithChildren = AuthSignUpRoute._addFileChildren(
+  AuthSignUpRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthSignInRoute: AuthSignInRoute,
-  AuthSignUpRoute: AuthSignUpRoute,
+  AuthSignUpRoute: AuthSignUpRouteWithChildren,
   DemoAuthRoute: DemoAuthRoute,
   DemoClerkRoute: DemoClerkRoute,
   DemoDbChatRoute: DemoDbChatRoute,
