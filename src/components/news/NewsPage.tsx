@@ -1,9 +1,10 @@
-import { useState, useMemo } from 'react'
-import { NewsArticle, mockNewsData, newsCategories } from '../../data/news-data'
+import { useMemo, useState } from 'react'
+import { mockNewsData } from '../../data/news-data'
 import { NewsNavbar } from './NewsNavbar'
 import { NewsList } from './NewsList'
 import { NewsSidebar } from './NewsSidebar'
 import { NewsDetail } from './NewsDetail'
+import type { NewsArticle } from '../../data/news-data'
 
 export function NewsPage() {
   const [activeCategory, setActiveCategory] = useState('推荐')
